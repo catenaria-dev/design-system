@@ -17,6 +17,7 @@
 | padding | `11px 22px` | `13px 26px` |
 | font-size | `13px` | `13px` |
 | font-weight | `500` | `500` |
+| letter-spacing | `0.08em` | `0.08em` |
 | border-radius | `--radius`（2px） | `--radius`（2px） |
 
 ## 状態
@@ -41,6 +42,7 @@
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 13px;
+  letter-spacing: 0.08em;
   border-radius: var(--radius);
   border: 1px solid transparent;
   cursor: pointer;

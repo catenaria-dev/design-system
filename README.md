@@ -12,19 +12,18 @@ Web で即座に使える形（CSS カスタムプロパティ / Tailwind プリ
 
 ## 出自（Source of Truth）
 
-このデザインシステムは、実プロダクトである [CATENARIA LP](https://catenaria.yjn279.workers.dev) の
-**コンパイル済み CSS の `:root`（実際に運用されているトークン）をそのまま抽出**して構築しています。
-変数名・値は LP と一致しており、`styles/tokens.css` は LP に drop-in できる正本です。
-（LP は別リポジトリで管理。本リポジトリの管理対象外）
+このデザインシステムは、**公式ハンドオフバンドル「CATENARIA Design System」（Claude Design / claude.ai/design）** を正本とし、
+その `project/colors_and_type.css` のトークンをそのまま採用しています。値は実プロダクト
+[CATENARIA LP](https://catenaria.yjn279.workers.dev) の運用 CSS とも一致することを確認済みです。
 
 | | |
 |---|---|
-| 真実の所在 | [`tokens.json`](./tokens.json)（W3C Design Tokens 形式）／ [`styles/tokens.css`](./styles/tokens.css)（実 CSS 変数） |
-| 検証対象 | CATENARIA LP の computed style + コンパイル済み CSS |
+| 正本 | 公式バンドル `colors_and_type.css`（トークン）/ `README.md`（ブランドガイド）/ `preview/brand-logo.html`（ロゴ） |
+| 検証 | CATENARIA LP の computed style と一致 |
+| 本リポジトリの真実 | [`tokens.json`](./tokens.json)（W3C 形式）/ [`styles/tokens.css`](./styles/tokens.css)（実 CSS 変数・LP と同名） |
 
-> 補足：当初提示された Anthropic design-spec URL（`api.anthropic.com/v1/design/...`）は
-> 取得時に **HTTP 404** を返したため参照できませんでした。代わりに実 LP を唯一の根拠としています。
-> 仕様 URL が復旧した場合は、本システムと突き合わせて差分を反映してください。
+> バンドルの `project/ui_kits/marketing-site/` と `project/assets/` は「更新されていない」ため参照対象外（ロゴのみ `preview/brand-logo.html` を正として採用）。
+> 当初の Anthropic design-spec URL は **HTTP 404** で取得不可だったため、上記バンドルを正本としています。
 
 ---
 
@@ -47,10 +46,14 @@ design-system/
 ├── styles/
 │   ├── tokens.css           # CSS 変数（LP と同一の変数名）+ 最小ベース
 │   └── tailwind.preset.js   # Tailwind プリセット（tokens.css を参照）
-├── brand/
-│   └── favicon.svg          # ロゴ / ファビコン（LP より）
+├── brand/                   # ブランド資産（公式バンドルより）
+│   ├── logo.html            # ロゴ正規仕様（ロックアップ）
+│   ├── logo-mark.svg        # 懸垂曲線マーク（オフホワイト）
+│   ├── logo-mark-accent.svg # 〃（アンバー）
+│   ├── logo-mark-dark.svg   # 〃（ダーク）
+│   └── fonts/               # Montserrat（自己ホスト・可変フォント）
 └── docs/
-    ├── foundations/         # 色・タイポグラフィ・余白・UI パターン
+    ├── foundations/         # brand / color / typography / spacing / ui-patterns
     └── components/          # button / card / input / navigation
 ```
 

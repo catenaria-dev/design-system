@@ -1,0 +1,65 @@
+<!-- @dsCard group="Brand" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<style>
+  @font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a0a;font-family:'Montserrat',sans-serif;color:#ffffff;padding:16px 30px;display:flex;align-items:center;gap:26px}
+  .cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:13px;flex:1;align-self:stretch;padding-top:4px}
+  .ulabel{font-size:8.5px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#a8a8a8;white-space:nowrap}
+  .cat{fill:none;stroke:#ffffff;stroke-width:1.4;vector-effect:non-scaling-stroke}
+  .mk{height:auto;display:block}
+  /* wordmark block */
+  .wm{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .wm.left{align-items:flex-start}
+  .wm-name{font-weight:300;font-size:13px;letter-spacing:0.40em;padding-left:0.40em;line-height:1;color:#ffffff}
+  .wm-tag{font-size:6.5px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:#a8a8a8;white-space:nowrap}
+  /* vertical lockup → squarish */
+  .lk-v{display:flex;flex-direction:column;align-items:center;gap:11px}
+  .lk-v .mk{width:30px}
+  /* horizontal lockup */
+  .lk-h{display:flex;flex-direction:row;align-items:center;gap:13px}
+  .lk-h .mk{width:30px}
+  .div{width:1px;align-self:stretch;background:rgba(255,255,255,0.07)}
+</style></head>
+<body>
+  <div class="cell">
+    <div class="ulabel">Logo</div>
+    <svg class="mk" style="width:34px" viewBox="-3 -5 106 130" aria-label="CATENARIA logo"><path class="cat"></path></svg>
+  </div>
+  <div class="div"></div>
+  <div class="cell">
+    <div class="ulabel">Logotype</div>
+    <div class="wm">
+      <div class="wm-name">CATENARIA</div>
+      <div class="wm-tag">Innovative IT Solutions</div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="cell">
+    <div class="ulabel">Lockup · vertical</div>
+    <div class="lk-v">
+      <svg class="mk" viewBox="-3 -5 106 130" aria-hidden="true"><path class="cat"></path></svg>
+      <div class="wm">
+        <div class="wm-name">CATENARIA</div>
+        <div class="wm-tag">Innovative IT Solutions</div>
+      </div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div class="cell">
+    <div class="ulabel">Lockup · horizontal</div>
+    <div class="lk-h">
+      <svg class="mk" viewBox="-3 -5 106 130" aria-hidden="true"><path class="cat"></path></svg>
+      <div class="wm left">
+        <div class="wm-name">CATENARIA</div>
+        <div class="wm-tag">Innovative IT Solutions</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function cat(W,H,t,N){const hw=W/2,a=hw*t,d0=Math.cosh(hw/a)-1;let d="";for(let i=0;i<=N;i++){const x=-hw+(W*i/N),y=H*(Math.cosh(x/a)-1)/d0;d+=(i===0?"M":"L")+(x+hw).toFixed(2)+" "+y.toFixed(2)+" "}return d.trim()}
+    const p=cat(100,120,0.33,140);
+    document.querySelectorAll('.cat').forEach(el=>el.setAttribute('d',p));
+  </script>
+</body></html>

@@ -48,6 +48,23 @@
 | `--ls-kicker` | `0.34em` | セクションキッカー・オーバーライン |
 | `--ls-brand` | `0.42em` | ワードマーク |
 
+## タイプロール（クラス）
+
+正本のタイプクラス。実装の出発点として使う。
+
+| ロール | 書体 / weight | サイズ | 行間 | 字間 | 用途 |
+|---|---|---|---|---|---|
+| `.h-hero` | Montserrat 600 | `clamp(2rem,5.4vw,4rem)` | 1.32 | 0.045em | ヒーロー見出し（一部に weight 200 の thin span を混ぜる） |
+| `h1` | Montserrat 600 | `clamp(1.6rem,3.4vw,2.4rem)` | 1.4 | 0.04em | セクション見出し |
+| `h2` | Montserrat 600 | `clamp(1.5rem,3vw,2rem)` | 1.5 | 0.03em | サブ見出し |
+| `h3` | Montserrat 600 | 17px | 1.6 | 0.03em | カード見出し |
+| `.eyebrow` | Montserrat 500 | 11px | — | 0.30em（`--ls-label`） | 大文字ラベル |
+| `.lead` | 400 | 16px | 2.0 | — | リード文 |
+| `p` / `.body` | 400 | 15px | 1.8 | 0.01em | 本文 |
+| `.caption` | Montserrat | 11px | — | 0.2em | メタ・キャプション（大文字） |
+| `.wordmark` | Montserrat 400 | 16px | — | 0.42em（`--ls-brand`） | ワードマーク |
+| `.index-mark` | Montserrat 300 _italic_ | — | — | — | サービス番号など |
+
 ## 実装値（CATENARIA LP で検証）
 
 ```css
