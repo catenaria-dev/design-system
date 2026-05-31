@@ -1,96 +1,78 @@
 # Typography
 
-> CATENARIA のタイポグラフィは、単一のサンセリフ体系で統一する。欧文と数字は Montserrat、和文は Noto Sans JP。見出しは字間を広げ、引き締まった premium な印象をつくる。
+> CATENARIA のタイポグラフィは、単一のサンセリフ体系で統一する。欧文と数字は Montserrat、和文は Noto Sans JP。見出しと欧文ラベルは字間を広げ、引き締まった premium な印象をつくる。
 
 ## 書体
 
-| 役割 | スタック | 担当 |
+| 役割 | Token | スタック |
 |---|---|---|
-| 本文・UI（sans） | `Montserrat`, `Noto Sans JP`, system-ui, sans-serif | Montserrat=欧文/数字、Noto Sans JP=和文 |
-| 表示（display） | `Montserrat`, `Noto Sans JP`, system-ui, sans-serif | 大見出し（Montserrat、wide tracking） |
-| 等幅（mono） | `ui-monospace`, SFMono-Regular, Menlo, Consolas, monospace | コード・等幅数字 |
+| 基本（欧文先頭） | `--font-sans` | `"Montserrat", "Noto Sans JP", sans-serif` |
+| 和文先頭 | `--font-jp` | `"Noto Sans JP", "Montserrat", sans-serif` |
+| 等幅 | `--font-mono` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` |
 
 ```html
 <link rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" />
+  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" />
 ```
 
-> 表示と本文は同じファミリー（Montserrat / Noto Sans JP）。役割の差は **サイズ・ウェイト・字間** でつくる。
+> 見出しも本文も同じファミリー。差は **サイズ・ウェイト・字間** でつくる。和文が主役のブロックでは `--font-jp` を使い、Noto のメトリクスを優先する。
 
-## 原則
+## 本文
 
-- **One family, two scripts.** 欧文 Montserrat と和文 Noto Sans JP を一体で運用する。混植時の重さ・高さが揃うよう、ウェイトを対応させる。
-- **Wide tracking on display.** 見出しと欧文ラベルは字間を広げる（見出し `0.045em`、英大文字ラベル `0.15em`）。
-- **Relaxed body leading.** 本文は行間 `1.8` でゆったりと。和文の可読性を最優先する。
-- **Limited weights.** light(300) / regular(400) / medium(500) / semibold(600) / bold(700)。見出しは semibold(600) を基準に、過剰に太らせない。
-- **Uppercase for Latin labels.** ナビやオーバーラインの欧文は大文字＋ wide tracking で。和文は大文字化しない。
+| Token | 値 |
+|---|---|
+| `--fs-body` | `15px` |
+| `--lh-body` | `1.8` |
+| `--ls-body` | `0.01em` |
+| `--fw-body` | `400` |
 
-## タイプスケール
+## 見出し（fluid / clamp）
 
-`rem`（ルート 16px 基準）。
+| 要素 | Token | 値 | 上限 |
+|---|---|---|---|
+| h1 | `--fs-h1` | `clamp(2rem, 5.4vw, 4rem)` | 64px |
+| h2 | `--fs-h2` | `clamp(1.6rem, 3.4vw, 2.4rem)` | ~38px |
+| h3 | `--fs-h3` | `clamp(1.5rem, 3vw, 2rem)` | 32px |
+| lead | `--fs-lead` | `clamp(0.95rem, 1.5vw, 1.0625rem)` | リード文 |
 
-| Token | size | px | 推奨 line-height | 用途 |
-|---|---|---|---|---|
-| `xs` | 0.75rem | 12 | 1.5 | 注釈・キャプション |
-| `sm` | 0.875rem | 14 | 1.5 | ラベル・ナビ・補助テキスト |
-| `base` | 1rem | 16 | 1.8 | **本文**（LP は約 15px 運用） |
-| `lg` | 1.125rem | 18 | 1.8 | リード文 |
-| `xl` | 1.25rem | 20 | 1.5 | 小見出し |
-| `2xl` | 1.5rem | 24 | 1.4 | h4 |
-| `3xl` | 1.875rem | 30 | 1.35 | h3 |
-| `4xl` | 2.4rem | ~38 | 1.32 | h2 |
-| `5xl` | 3rem | 48 | 1.2 | h1（中） |
-| `6xl` | 4rem | 64 | 1.2 | ヒーロー見出し |
+見出し共通：`--fw-display` = 600、`--lh-display` = 1.32、`--ls-display` = 0.045em。
 
-## ウェイト・行間・字間
+## 字間スケール（欧文大文字ラベル）
 
-| 種類 | Token | 値 |
+欧文のラベルは大文字 + 広い字間で「premium / technical」な質感をつくる。和文には使わない。
+
+| Token | 値 | 用途 |
 |---|---|---|
-| weight | `light` / `regular` / `medium` / `semibold` / `bold` | 300 / 400 / 500 / 600 / 700 |
-| line-height | `none` / `tight` / `snug` / `normal` / `relaxed` | 1.0 / 1.2 / 1.32 / 1.5 / 1.8 |
-| letter-spacing | `tight` / `normal` / `wide` / `wider` | -0.01em / 0 / 0.045em / 0.15em |
+| `--ls-nav` | `0.18em` | ナビ項目 |
+| `--ls-label` | `0.3em` | ラベル |
+| `--ls-kicker` | `0.34em` | セクションキッカー・オーバーライン |
+| `--ls-brand` | `0.42em` | ワードマーク |
 
 ## 実装値（CATENARIA LP で検証）
 
-ヒーロー見出し `<h1>`:
-
 ```css
 h1 {
-  font-family: var(--ds-font-display);   /* Montserrat, Noto Sans JP, … */
-  font-size: var(--ds-text-6xl);         /* 64px */
-  font-weight: var(--ds-weight-semibold);/* 600 */
-  line-height: var(--ds-leading-snug);   /* 1.32 → ~84px */
-  letter-spacing: var(--ds-tracking-wide); /* 0.045em ≒ +2.88px @64px */
-  color: var(--ds-text);                 /* #FFFFFF */
+  font-family: var(--font-sans);   /* Montserrat, Noto Sans JP */
+  font-size: var(--fs-h1);         /* clamp → 64px */
+  font-weight: var(--fw-display);  /* 600 */
+  line-height: var(--lh-display);  /* 1.32 → ~84px */
+  letter-spacing: var(--ls-display); /* 0.045em ≒ +2.88px @64px */
 }
-```
 
-本文 `<body>`:
-
-```css
 body {
-  font-family: var(--ds-font-sans);      /* Montserrat, Noto Sans JP, … */
-  font-size: var(--ds-text-base);        /* 16px（LP は ~15px） */
-  line-height: var(--ds-leading-relaxed);/* 1.8 */
-  color: var(--ds-text);                 /* #FFFFFF on #0A0A0A */
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);       /* 15px */
+  line-height: var(--lh-body);     /* 1.8 */
+  letter-spacing: var(--ls-body);  /* 0.01em */
 }
-```
 
-欧文ラベル（ナビ・オーバーライン）:
-
-```css
-.ds-overline {            /* tokens.css に同梱 */
-  text-transform: uppercase;
-  letter-spacing: var(--ds-tracking-wider); /* 0.15em */
-  font-size: var(--ds-text-sm);
-  color: var(--ds-text-secondary);
-}
+.brand { text-transform: uppercase; letter-spacing: var(--ls-brand); }  /* CATENARIA */
+.kicker { text-transform: uppercase; letter-spacing: var(--ls-kicker); font-size: 12px; color: var(--text-2); }
 ```
 
 ## やること / やらないこと
 
-- ✅ 見出しは Montserrat、字間を広げて（`wide`）。
-- ✅ 欧文ナビ・ラベルは大文字＋ `wider` tracking。
-- ✅ 本文は行間 `1.8` で和文を読みやすく。
-- ❌ 見出しを過剰に太らせない（semibold 600 を基準）。
-- ❌ 和文を大文字化・字間過剰にしない（`wider` は欧文専用）。
+- ✅ 見出しは 600 + `--ls-display`。欧文ラベルは大文字 + `--ls-nav`〜`--ls-brand`。
+- ✅ 本文は 15px / 行間 1.8 で和文を読みやすく。
+- ❌ 見出しを過剰に太らせない（600 を基準）。
+- ❌ 和文を大文字化・字間過剰にしない（広い字間は欧文専用）。

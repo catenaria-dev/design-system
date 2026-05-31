@@ -1,155 +1,97 @@
 /* ==========================================================================
    Catenaria Design System — CSS custom properties
-   Runtime expression of tokens.json (the canonical source of truth).
-   Verified against the live product: https://catenaria.yjn279.workers.dev
+   Canonical runtime tokens. These mirror the exact variables authored in the
+   live product (https://catenaria.yjn279.workers.dev), so this file is a
+   drop-in source of truth: the product's :root can be generated from here.
    --------------------------------------------------------------------------
-   Web fonts (load once, e.g. in your <head>):
+   Web fonts (load once in <head>):
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap">
    ========================================================================== */
 
 :root {
-  /* --- Color · primitives -------------------------------------------------- */
-  --ds-color-black: #0a0a0a;
-  --ds-color-white: #ffffff;
+  /* --- Color ----------------------------------------------------- */
+  --bg:        #0a0a0a;   /* page background */
+  --bg-1:      #0e0e0e;   /* very slightly lifted background band */
+  --surface:   #131313;   /* cards, inputs */
+  --surface-2: #181818;   /* raised surface / hover */
 
-  --ds-color-ink-950: #0a0a0a;  /* canvas */
-  --ds-color-ink-900: #131313;  /* surface */
-  --ds-color-ink-800: #1f1f1f;  /* raised */
-  --ds-color-ink-700: #2e2e2e;
-  --ds-color-ink-600: #4d4d4d;
-  --ds-color-ink-500: #707070;
-  --ds-color-ink-400: #9a9a9a;  /* muted text */
-  --ds-color-ink-300: #c4c4c4;  /* secondary text */
-  --ds-color-ink-200: #d4d4d4;
-  --ds-color-ink-100: #ebebeb;
-  --ds-color-ink-50:  #fafafa;
+  --line:   #ffffff12;    /* hairline border  ≈ rgba(255,255,255,.07) */
+  --line-2: #ffffff24;    /* stronger border  ≈ rgba(255,255,255,.14) */
 
-  --ds-color-gold-300:  #f2cf6e;
-  --ds-color-gold-400:  #edc14a;
-  --ds-color-gold-500:  #e8b537;  /* brand accent */
-  --ds-color-gold-600:  #d4a32c;
-  --ds-color-gold-hover: #f2c456;
+  --text:   #ffffff;      /* primary text */
+  --text-2: #c4c4c4;      /* secondary text, nav */
+  --text-3: #a8a8a8;      /* muted text, captions */
 
-  --ds-color-border-subtle: rgba(255, 255, 255, 0.07);
-  --ds-color-border:        rgba(255, 255, 255, 0.10);
-  --ds-color-border-strong: rgba(255, 255, 255, 0.16);
-  --ds-color-fill-subtle:   rgba(255, 255, 255, 0.04);
-  --ds-color-gold-subtle:   rgba(232, 181, 55, 0.12);
+  --accent:      #e8b537; /* brand accent — gold */
+  --accent-hi:   #f6d569; /* accent hover / highlight */
+  --accent-glow: #e8b53738; /* ≈ rgba(232,181,55,.22) — used in the CTA glow */
+  --on-accent:   #0a0a0a; /* text/icon on an accent fill */
 
-  --ds-color-danger:         #e5564b;
-  --ds-color-danger-subtle:  rgba(229, 86, 75, 0.14);
-  --ds-color-success:        #5bbf8a;
-  --ds-color-success-subtle: rgba(91, 191, 138, 0.14);
-  --ds-color-warning:        #e8b537;
-  --ds-color-warning-subtle: rgba(232, 181, 55, 0.14);
-  --ds-color-info:           #5aa9e6;
-  --ds-color-info-subtle:    rgba(90, 169, 230, 0.14);
+  /* Status (extended — use sparingly) */
+  --danger:  #e5564b;
+  --success: #5bbf8a;
+  --info:    #5aa9e6;
 
-  /* --- Color · semantic roles --------------------------------------------- */
-  --ds-bg:        var(--ds-color-ink-950);
-  --ds-surface:   var(--ds-color-ink-900);
-  --ds-raised:    var(--ds-color-ink-800);
+  /* --- Typography ------------------------------------------------- */
+  --font-sans: "Montserrat", "Noto Sans JP", sans-serif; /* Latin-led */
+  --font-jp:   "Noto Sans JP", "Montserrat", sans-serif; /* JP-led, for JP-heavy blocks */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --ds-border-c:        var(--ds-color-border-subtle);
-  --ds-border-strong:   var(--ds-color-border-strong);
-  --ds-border-accent:   var(--ds-color-gold-500);
+  --fs-body: 15px;
+  --lh-body: 1.8;
+  --ls-body: 0.01em;
+  --fw-body: 400;
 
-  --ds-text:           var(--ds-color-white);
-  --ds-text-secondary: var(--ds-color-ink-300);
-  --ds-text-muted:     var(--ds-color-ink-400);
-  --ds-text-inverse:   var(--ds-color-ink-950);
-  --ds-text-accent:    var(--ds-color-gold-500);
-  --ds-text-on-accent: var(--ds-color-ink-950);
+  /* Fluid display sizes (match the live product) */
+  --fs-h1:   clamp(2rem, 5.4vw, 4rem);        /* up to 64px */
+  --fs-h2:   clamp(1.6rem, 3.4vw, 2.4rem);    /* up to ~38px */
+  --fs-h3:   clamp(1.5rem, 3vw, 2rem);        /* up to 32px */
+  --fs-lead: clamp(0.95rem, 1.5vw, 1.0625rem);/* lead paragraph */
 
-  --ds-accent:        var(--ds-color-gold-500);
-  --ds-accent-hover:  var(--ds-color-gold-hover);
-  --ds-accent-active: var(--ds-color-gold-600);
-  --ds-accent-subtle: var(--ds-color-gold-subtle);
+  --lh-display: 1.32;     /* headlines */
+  --fw-display: 600;
+  --ls-display: 0.045em;  /* headline tracking */
 
-  --ds-focus-ring: var(--ds-color-gold-500);
+  /* Letter-spacing scale for uppercase Latin labels */
+  --ls-nav:    0.18em;    /* nav items */
+  --ls-label:  0.3em;     /* labels */
+  --ls-kicker: 0.34em;    /* section kickers / overlines */
+  --ls-brand:  0.42em;    /* wordmark */
 
-  /* --- Typography --------------------------------------------------------- */
-  --ds-font-sans:    "Montserrat", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --ds-font-display: "Montserrat", "Noto Sans JP", system-ui, sans-serif;
-  --ds-font-mono:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* --- Spacing (product scale) ----------------------------------- */
+  --hairline: 1px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 66px;
+  --space-8: 130px;
+  --section-y: 90px;      /* default section vertical padding */
 
-  --ds-weight-light:    300;
-  --ds-weight-regular:  400;
-  --ds-weight-medium:   500;
-  --ds-weight-semibold: 600;
-  --ds-weight-bold:     700;
+  /* --- Radius (sharp) -------------------------------------------- */
+  --radius:   2px;        /* default — buttons, inputs, cards */
+  --radius-0: 0;
 
-  --ds-text-xs:   0.75rem;
-  --ds-text-sm:   0.875rem;
-  --ds-text-base: 1rem;
-  --ds-text-lg:   1.125rem;
-  --ds-text-xl:   1.25rem;
-  --ds-text-2xl:  1.5rem;
-  --ds-text-3xl:  1.875rem;
-  --ds-text-4xl:  2.4rem;
-  --ds-text-5xl:  3rem;
-  --ds-text-6xl:  4rem;
+  /* --- Elevation ------------------------------------------------- */
+  --shadow-glow: 0 8px 34px -8px var(--accent-glow); /* primary CTA emphasis */
+  --shadow-pop:  0 12px 40px -8px rgba(0, 0, 0, 0.6); /* dropdowns / modals */
 
-  --ds-leading-none:    1;
-  --ds-leading-tight:   1.2;
-  --ds-leading-snug:    1.32;
-  --ds-leading-normal:  1.5;
-  --ds-leading-relaxed: 1.8;
+  /* --- Layout ---------------------------------------------------- */
+  --container: 1200px;
+  --bp-sm:  640px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
 
-  --ds-tracking-tight:  -0.01em;
-  --ds-tracking-normal: 0;
-  --ds-tracking-wide:   0.045em;
-  --ds-tracking-wider:  0.15em;
-
-  /* --- Spacing (8px grid) ------------------------------------------------- */
-  --ds-space-0:  0;
-  --ds-space-px: 1px;
-  --ds-space-1:  0.25rem;
-  --ds-space-2:  0.5rem;
-  --ds-space-3:  0.75rem;
-  --ds-space-4:  1rem;
-  --ds-space-5:  1.25rem;
-  --ds-space-6:  1.5rem;
-  --ds-space-8:  2rem;
-  --ds-space-10: 2.5rem;
-  --ds-space-12: 3rem;
-  --ds-space-16: 4rem;
-  --ds-space-20: 5rem;
-  --ds-space-24: 6rem;
-  --ds-space-32: 8rem;
-
-  /* --- Radius (minimal, sharp) -------------------------------------------- */
-  --ds-radius-none: 0;
-  --ds-radius-sm:   2px;   /* default — buttons, inputs, cards */
-  --ds-radius-md:   4px;
-  --ds-radius-lg:   8px;
-  --ds-radius-full: 9999px;
-
-  /* --- Elevation ---------------------------------------------------------- */
-  --ds-shadow-none: none;
-  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --ds-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.6);
-  --ds-shadow-glow: 0 0 24px rgba(232, 181, 55, 0.35);
-
-  /* --- Layout ------------------------------------------------------------- */
-  --ds-container: 1200px;
-  --ds-prose:     720px;
-
-  --ds-bp-sm:  640px;
-  --ds-bp-md:  768px;
-  --ds-bp-lg:  1024px;
-  --ds-bp-xl:  1280px;
-  --ds-bp-2xl: 1536px;
-
-  /* --- Motion ------------------------------------------------------------- */
-  --ds-duration-fast: 150ms;
-  --ds-duration-base: 250ms;
-  --ds-duration-slow: 400ms;
-  --ds-ease-standard:   cubic-bezier(0.4, 0, 0.2, 1);
-  --ds-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  /* --- Motion ---------------------------------------------------- */
+  --ease:     cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 0.3s;
+  --dur:      0.4s;
+  --dur-slow: 0.9s;
 }
 
 /* ==========================================================================
@@ -157,38 +99,40 @@
    ========================================================================== */
 
 body {
-  background-color: var(--ds-bg);
-  color: var(--ds-text);
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-base);
-  line-height: var(--ds-leading-relaxed);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  font-weight: var(--fw-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3 {
-  font-family: var(--ds-font-display);
-  font-weight: var(--ds-weight-semibold);
-  line-height: var(--ds-leading-snug);
-  letter-spacing: var(--ds-tracking-wide);
-  color: var(--ds-text);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--text);
 }
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
 
-a {
-  color: var(--ds-text-accent);
-  text-underline-offset: 0.15em;
-}
+a { color: var(--accent); text-underline-offset: 0.15em; }
 
-/* Uppercase Latin labels (nav, overlines) get wide tracking. */
-.ds-overline {
+/* Uppercase Latin overline / kicker. */
+.kicker {
   text-transform: uppercase;
-  letter-spacing: var(--ds-tracking-wider);
-  font-size: var(--ds-text-sm);
-  color: var(--ds-text-secondary);
+  letter-spacing: var(--ls-kicker);
+  font-size: 12px;
+  color: var(--text-2);
 }
 
 /* Clear, understated keyboard focus for every interactive element. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--ds-focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

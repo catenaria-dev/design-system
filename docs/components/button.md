@@ -1,34 +1,32 @@
 # Button
 
-アクションを起動する基本コントロール。**Primary（gold）は画面あたり原則ひとつ**——アクセントは最も重要なアクションのために取っておく。
+アクションを起動する基本コントロール。**Primary（gold）は画面あたり原則ひとつ**。
 
 ## バリアント
 
 | Variant | 背景 | 文字色 | 境界線 | 用途 |
 |---|---|---|---|---|
-| **Primary** | `--ds-accent`（`#E8B537`） | `--ds-text-on-accent`（`#0A0A0A`） | なし | 主要アクション（例：無料で相談する） |
-| **Secondary** | 透明 | `--ds-text`（白） | `1px solid --ds-border-strong` | 副次アクション |
-| **Ghost** | 透明 | `--ds-text-secondary` | なし | 補助・ナビ内アクション |
-| **Danger** | `--ds-color-danger` | 白 | なし | 破壊的アクション（控えめに） |
+| **Primary** | `--accent`（`#E8B537`） | `--on-accent`（`#0A0A0A`） | なし | 主要アクション（例：無料で相談する） |
+| **Secondary** | 透明 | `--text`（白） | `1px solid --line-2` | 副次アクション（例：サービスを見る） |
+| **Ghost** | 透明 | `--text-2` | なし | ナビ内・補助アクション |
 
-## サイズ
+## 仕様（CATENARIA LP で検証）
 
-| Size | パディング | フォント | 角丸 |
-|---|---|---|---|
-| `sm` | `space-2` `space-4`（8 / 16） | `text-sm`（14） medium | `radius-sm`（2px） |
-| `md`（既定） | ~11 / 22 | `text-base`（16） medium | `radius-sm`（2px） |
-| `lg` | ~13 / 26 | `text-lg`（18） medium | `radius-sm`（2px） |
-
-> CATENARIA LP の CTA「無料で相談する」は gold 塗り・radius 2px・padding 11×22（md）/ 13×26（lg）。
+| | Primary | Secondary |
+|---|---|---|
+| padding | `11px 22px` | `13px 26px` |
+| font-size | `13px` | `13px` |
+| font-weight | `500` | `500` |
+| border-radius | `--radius`（2px） | `--radius`（2px） |
 
 ## 状態
 
 | 状態 | Primary | Secondary / Ghost |
 |---|---|---|
-| hover | 背景 → `--ds-accent-hover`（明るく）。任意で `--ds-shadow-glow` | 面 → `--ds-color-fill-subtle` / ボーダー → strong |
-| active | 背景 → `--ds-accent-active` | |
-| focus-visible | フォーカスリング（`--ds-focus-ring`） | 同左 |
-| disabled | 文字 `--ds-color-ink-500`、`cursor: not-allowed` | 同左 |
+| hover | 背景 → `--accent-hi` ＋ `--shadow-glow` | 面 → `--surface-2` / ボーダー → `--line-2` |
+| active | わずかに沈める | |
+| focus-visible | フォーカスリング（`--accent`） | 同左 |
+| disabled | 文字 `--text-3`、`cursor: not-allowed` | 同左 |
 
 ## 実装
 
@@ -39,68 +37,57 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ds-space-2);
-  font-family: var(--ds-font-sans);
-  font-weight: var(--ds-weight-medium);
-  font-size: var(--ds-text-base);
-  padding: 0.6875rem 1.375rem;            /* 11px 22px */
-  border-radius: var(--ds-radius-sm);     /* 2px */
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: var(--radius);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background var(--ds-duration-base) var(--ds-ease-standard),
-              border-color var(--ds-duration-base) var(--ds-ease-standard),
-              box-shadow var(--ds-duration-base) var(--ds-ease-standard);
+  transition: background var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
 }
 
 .btn--primary {
-  background: var(--ds-accent);
-  color: var(--ds-text-on-accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 11px 22px;
+  box-shadow: 0 0 0 0 var(--accent-glow);   /* resting → animates to glow */
 }
-.btn--primary:hover  { background: var(--ds-accent-hover); box-shadow: var(--ds-shadow-glow); }
-.btn--primary:active { background: var(--ds-accent-active); box-shadow: none; }
+.btn--primary:hover { background: var(--accent-hi); box-shadow: var(--shadow-glow); }
 
 .btn--secondary {
   background: transparent;
-  color: var(--ds-text);
-  border-color: var(--ds-border-strong);
+  color: var(--text);
+  border-color: var(--line-2);
+  padding: 13px 26px;
 }
-.btn--secondary:hover { background: var(--ds-color-fill-subtle); }
+.btn--secondary:hover { background: var(--surface-2); }
 
-.btn--ghost {
-  background: transparent;
-  color: var(--ds-text-secondary);
-}
-.btn--ghost:hover { color: var(--ds-text); background: var(--ds-color-fill-subtle); }
+.btn--ghost { background: transparent; color: var(--text-2); }
+.btn--ghost:hover { color: var(--text); }
 
-.btn:disabled {
-  color: var(--ds-color-ink-500);
-  cursor: not-allowed;
-  background: transparent;
-  box-shadow: none;
-}
+.btn:disabled { color: var(--text-3); cursor: not-allowed; box-shadow: none; }
 ```
 
 ### Tailwind
 
 ```html
-<!-- Primary -->
 <button class="inline-flex items-center justify-center gap-2 font-sans font-medium
-               text-base px-[22px] py-[11px] rounded-sm bg-accent text-on-accent
-               hover:bg-accent-hover hover:shadow-glow active:bg-accent-active transition">
+               text-[13px] rounded bg-accent text-on-accent px-[22px] py-[11px]
+               hover:bg-accent-hi hover:shadow-glow transition">
   無料で相談する
 </button>
 
-<!-- Secondary -->
 <button class="inline-flex items-center justify-center gap-2 font-sans font-medium
-               text-base px-[22px] py-[11px] rounded-sm border border-strong text-DEFAULT
-               hover:bg-[var(--ds-color-fill-subtle)] transition">
-  機能を見る
+               text-[13px] rounded border border-strong text px-[26px] py-[13px]
+               hover:bg-surface-2 transition">
+  サービスを見る
 </button>
 ```
 
 ## やること / やらないこと
 
-- ✅ Primary（gold）は画面で最も重要なアクション 1 つに。
-- ✅ 並列するアクションは Primary + Secondary の組み合わせで。
-- ❌ gold の Primary を複数並べない。
-- ❌ 大きな角丸を使わない（2px を維持）。
+- ✅ Primary（gold）は最重要アクション 1 つに。並列は Primary + Secondary。
+- ❌ gold の Primary を複数並べない。大きな角丸を使わない（2px）。

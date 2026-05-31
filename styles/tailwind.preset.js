@@ -1,15 +1,15 @@
 /**
  * Catenaria Design System — Tailwind CSS preset
  *
- * Maps the design tokens onto Tailwind's theme. Colors, spacing, radii, etc.
- * reference the CSS custom properties in `tokens.css`, so there is a single
- * source of truth — import `styles/tokens.css` once in your app for these to resolve.
+ * Maps the design tokens onto Tailwind's theme. Values reference the CSS custom
+ * properties in `tokens.css` (the same names the live product uses), so there is
+ * a single source of truth — import `styles/tokens.css` once for these to resolve.
  *
  * Usage (tailwind.config.js):
  *   const catenaria = require("@catenaria/design-system/styles/tailwind.preset");
  *   module.exports = { presets: [catenaria], content: [ ... ] };
  *
- * Note: because themed colors resolve via var(), Tailwind opacity modifiers
+ * Note: themed colors resolve via var(), so Tailwind opacity modifiers
  * (e.g. `bg-accent/50`) do not apply to them. Breakpoints are literal because
  * CSS media queries cannot read custom properties.
  */
@@ -23,156 +23,120 @@ module.exports = {
       md: "768px",
       lg: "1024px",
       xl: "1280px",
-      "2xl": "1536px",
     },
 
     extend: {
       colors: {
-        black: "var(--ds-color-black)",
-        white: "var(--ds-color-white)",
-        ink: {
-          50: "var(--ds-color-ink-50)",
-          100: "var(--ds-color-ink-100)",
-          200: "var(--ds-color-ink-200)",
-          300: "var(--ds-color-ink-300)",
-          400: "var(--ds-color-ink-400)",
-          500: "var(--ds-color-ink-500)",
-          600: "var(--ds-color-ink-600)",
-          700: "var(--ds-color-ink-700)",
-          800: "var(--ds-color-ink-800)",
-          900: "var(--ds-color-ink-900)",
-          950: "var(--ds-color-ink-950)",
-        },
-        gold: {
-          300: "var(--ds-color-gold-300)",
-          400: "var(--ds-color-gold-400)",
-          500: "var(--ds-color-gold-500)",
-          600: "var(--ds-color-gold-600)",
-        },
-        // Semantic aliases
+        bg: "var(--bg)",
+        "bg-1": "var(--bg-1)",
+        surface: "var(--surface)",
+        "surface-2": "var(--surface-2)",
+        line: "var(--line)",
+        "line-2": "var(--line-2)",
+        text: "var(--text)",
+        "text-2": "var(--text-2)",
+        "text-3": "var(--text-3)",
         accent: {
-          DEFAULT: "var(--ds-accent)",
-          hover: "var(--ds-accent-hover)",
-          active: "var(--ds-accent-active)",
-          subtle: "var(--ds-accent-subtle)",
+          DEFAULT: "var(--accent)",
+          hi: "var(--accent-hi)",
         },
-        danger: "var(--ds-color-danger)",
-        success: "var(--ds-color-success)",
-        warning: "var(--ds-color-warning)",
-        info: "var(--ds-color-info)",
+        "on-accent": "var(--on-accent)",
+        danger: "var(--danger)",
+        success: "var(--success)",
+        info: "var(--info)",
       },
 
       backgroundColor: {
-        DEFAULT: "var(--ds-bg)",
-        surface: "var(--ds-surface)",
-        raised: "var(--ds-raised)",
+        DEFAULT: "var(--bg)",
+        surface: "var(--surface)",
+        "surface-2": "var(--surface-2)",
       },
 
       textColor: {
-        DEFAULT: "var(--ds-text)",
-        secondary: "var(--ds-text-secondary)",
-        muted: "var(--ds-text-muted)",
-        inverse: "var(--ds-text-inverse)",
-        accent: "var(--ds-text-accent)",
-        "on-accent": "var(--ds-text-on-accent)",
+        DEFAULT: "var(--text)",
+        2: "var(--text-2)",
+        3: "var(--text-3)",
+        accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
       },
 
       borderColor: {
-        DEFAULT: "var(--ds-border-c)",
-        strong: "var(--ds-border-strong)",
-        accent: "var(--ds-border-accent)",
+        DEFAULT: "var(--line)",
+        strong: "var(--line-2)",
+        accent: "var(--accent)",
       },
 
       fontFamily: {
-        sans: "var(--ds-font-sans)",
-        display: "var(--ds-font-display)",
-        mono: "var(--ds-font-mono)",
+        sans: "var(--font-sans)",
+        jp: "var(--font-jp)",
+        mono: "var(--font-mono)",
       },
 
       fontWeight: {
-        light: "var(--ds-weight-light)",
-        regular: "var(--ds-weight-regular)",
-        medium: "var(--ds-weight-medium)",
-        semibold: "var(--ds-weight-semibold)",
-        bold: "var(--ds-weight-bold)",
+        body: "var(--fw-body)",
+        medium: "500",
+        display: "var(--fw-display)",
       },
 
       fontSize: {
-        xs: "var(--ds-text-xs)",
-        sm: "var(--ds-text-sm)",
-        base: "var(--ds-text-base)",
-        lg: "var(--ds-text-lg)",
-        xl: "var(--ds-text-xl)",
-        "2xl": "var(--ds-text-2xl)",
-        "3xl": "var(--ds-text-3xl)",
-        "4xl": "var(--ds-text-4xl)",
-        "5xl": "var(--ds-text-5xl)",
-        "6xl": "var(--ds-text-6xl)",
+        body: "var(--fs-body)",
+        lead: "var(--fs-lead)",
+        h3: "var(--fs-h3)",
+        h2: "var(--fs-h2)",
+        h1: "var(--fs-h1)",
       },
 
       lineHeight: {
-        none: "var(--ds-leading-none)",
-        tight: "var(--ds-leading-tight)",
-        snug: "var(--ds-leading-snug)",
-        normal: "var(--ds-leading-normal)",
-        relaxed: "var(--ds-leading-relaxed)",
+        body: "var(--lh-body)",
+        display: "var(--lh-display)",
       },
 
       letterSpacing: {
-        tight: "var(--ds-tracking-tight)",
-        normal: "var(--ds-tracking-normal)",
-        wide: "var(--ds-tracking-wide)",
-        wider: "var(--ds-tracking-wider)",
+        body: "var(--ls-body)",
+        display: "var(--ls-display)",
+        nav: "var(--ls-nav)",
+        label: "var(--ls-label)",
+        kicker: "var(--ls-kicker)",
+        brand: "var(--ls-brand)",
       },
 
       spacing: {
-        px: "var(--ds-space-px)",
-        0: "var(--ds-space-0)",
-        1: "var(--ds-space-1)",
-        2: "var(--ds-space-2)",
-        3: "var(--ds-space-3)",
-        4: "var(--ds-space-4)",
-        5: "var(--ds-space-5)",
-        6: "var(--ds-space-6)",
-        8: "var(--ds-space-8)",
-        10: "var(--ds-space-10)",
-        12: "var(--ds-space-12)",
-        16: "var(--ds-space-16)",
-        20: "var(--ds-space-20)",
-        24: "var(--ds-space-24)",
-        32: "var(--ds-space-32)",
+        hairline: "var(--hairline)",
+        1: "var(--space-1)",
+        2: "var(--space-2)",
+        3: "var(--space-3)",
+        4: "var(--space-4)",
+        5: "var(--space-5)",
+        6: "var(--space-6)",
+        7: "var(--space-7)",
+        8: "var(--space-8)",
+        "section-y": "var(--section-y)",
       },
 
       borderRadius: {
-        none: "var(--ds-radius-none)",
-        sm: "var(--ds-radius-sm)",
-        md: "var(--ds-radius-md)",
-        lg: "var(--ds-radius-lg)",
-        full: "var(--ds-radius-full)",
+        none: "var(--radius-0)",
+        DEFAULT: "var(--radius)",
+        sm: "var(--radius)",
       },
 
       boxShadow: {
-        none: "var(--ds-shadow-none)",
-        sm: "var(--ds-shadow-sm)",
-        md: "var(--ds-shadow-md)",
-        lg: "var(--ds-shadow-lg)",
-        glow: "var(--ds-shadow-glow)",
+        glow: "var(--shadow-glow)",
+        pop: "var(--shadow-pop)",
       },
 
       maxWidth: {
-        container: "var(--ds-container)",
-        prose: "var(--ds-prose)",
-      },
-
-      transitionDuration: {
-        fast: "var(--ds-duration-fast)",
-        base: "var(--ds-duration-base)",
-        slow: "var(--ds-duration-slow)",
+        container: "var(--container)",
       },
 
       transitionTimingFunction: {
-        standard: "var(--ds-ease-standard)",
-        emphasized: "var(--ds-ease-emphasized)",
+        DEFAULT: "var(--ease)",
+        standard: "var(--ease)",
+      },
+
+      transitionDuration: {
+        fast: "300ms",
+        DEFAULT: "400ms",
+        slow: "900ms",
       },
     },
   },
